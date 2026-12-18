@@ -20,13 +20,13 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build
+      - name: Build Plugin
+        working-directory: SoulsSMP_source
         run: |
-          chmod +x gradlew
-          ./gradlew build
+          gradle build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: SoulsSMP-JAR
-          path: build/libs/*.jar
+          path: SoulsSMP_source/build/libs/*.jar
