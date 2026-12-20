@@ -3,7 +3,8 @@ name: Build SoulsSMP
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -11,24 +12,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build with Gradle
-        working-directory: ./SoulsSMP_source
-        run: gradle build
+      - name: Build SoulsSMP
+        working-directory: "./soulssmp souce (2)"
+        run: gradle clean build
 
-      - name: Upload plugin JAR
+      - name: Upload SoulsSMP JAR
         uses: actions/upload-artifact@v4
         with:
-          name: SoulsSMP
-          path: SoulsSMP_source/build/libs/*.jar
+          name: SoulsSMP-Plugin
+          path: "soulssmp souce (2)/build/libs/*.jar"
+          if-no-files-found: error
