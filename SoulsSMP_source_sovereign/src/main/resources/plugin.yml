@@ -1,0 +1,45 @@
+name: SoulsSMP
+version: 4.0.0
+main: com.soulssmp.SoulsPlugin
+api-version: '1.21.11'
+softdepend: [ProtocolLib]
+commands:
+  soul:
+    description: Show your Soul card and restore a missing Soul item
+  souls:
+    description: Browse all Souls
+  friend:
+    description: Manage Soul Friends
+    usage: /friend <player> | /friend remove <player> | /friend list
+  withdraw:
+    description: Turn Soul Fragment charges into items (you always keep 1)
+    usage: /withdraw [amount]
+  shapeshift:
+    description: Choose the player your Manipulation Soul will shapeshift into (online or offline)
+    usage: /shapeshift <player name>
+  soulstart:
+    description: Start the Soul awakening
+  soulsadmin:
+    description: Manage players' Souls
+  soulrecipes:
+    description: Edit Soul Fragment recipes and view the Soul Reforger recipe (operators only)
+    aliases: [soulsrecipe, soulrecipe, soulsrecipes]
+    permission: soulssmp.admin
+  reroll:
+    description: Reforge your Soul without a Soul Reforger (operators only)
+    usage: /reroll
+    permission: soulssmp.admin
+  soverign:
+    description: Soul Sovereign form (operators and holders of soulssmp.sovereign)
+    usage: /soverign [on|off|form <normal|anger>|form <player> <normal|anger>|off <player>]
+  soulfragment:
+    description: Give yourself 1 Soul Fragment (operators only)
+    usage: /soulfragment
+    permission: soulssmp.admin
+permissions:
+  soulssmp.sovereign:
+    description: Transform into the Soul Sovereign
+    default: op
+  soulssmp.admin:
+    description: Use the Souls SMP admin commands
+    default: op

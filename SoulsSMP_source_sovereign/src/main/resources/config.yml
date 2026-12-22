@@ -1,0 +1,211 @@
+# Souls SMP configuration. Restart the server after editing.
+particles:
+  density: 1.0          # particle count and quality, 0.0 - 2.0
+  custom: true          # Soul sprites from the SoulsSMP resource pack (each Soul re-textures one vanilla particle type)
+  custom-density: 1.0   # how many of those sprites are spawned, 0.0 - 2.0 (on top of "density")
+bar:
+  enabled: true           # Soul Fragment bar in the action bar
+  small-text: true        # smaller text above the hotbar (needs the Souls SMP resource pack)
+  font: "soulssmp:small"  # font used when small-text is true
+  refresh-ticks: 40       # how often it is shown again; it also updates at once on every change
+messages:
+  activation-chat: true   # chat confirmation when an ability is used
+sounds:
+  volume: 0.8             # master volume
+  radius: 10              # how far others hear ability sounds
+  min-gap-ticks: 4        # the same sound never repeats faster than this for one player
+  # Each entry: sound (a Bukkit Sound name), volume (0-2), pitch (0.5-2). Missing entries use defaults.
+  events:
+    shard-restore: {sound: ENTITY_EXPERIENCE_ORB_PICKUP, volume: 0.6, pitch: 1.2}
+    shard-click: {sound: BLOCK_AMETHYST_BLOCK_CHIME, volume: 0.8, pitch: 1.4}
+    shard-consume: {sound: BLOCK_AMETHYST_BLOCK_HIT, volume: 0.8, pitch: 1.0}
+    shard-max: {sound: BLOCK_NOTE_BLOCK_BASS, volume: 0.8, pitch: 0.6}
+    shard-insufficient: {sound: BLOCK_NOTE_BLOCK_BASS, volume: 0.8, pitch: 0.5}
+    ability-activate: {sound: BLOCK_BEACON_ACTIVATE, volume: 0.6, pitch: 1.0}
+    featherfall: {sound: ENTITY_PHANTOM_FLAP, volume: 0.25, pitch: 2.0}
+    soul-activation:
+      life: {sound: BLOCK_BEACON_ACTIVATE, volume: 0.6, pitch: 1.0}
+      frost: {sound: BLOCK_GLASS_BREAK, volume: 0.7, pitch: 1.4}
+      flame: {sound: ITEM_FIRECHARGE_USE, volume: 0.7, pitch: 0.9}
+      ward: {sound: BLOCK_BEACON_POWER_SELECT, volume: 0.7, pitch: 1.0}
+      speed: {sound: ENTITY_BREEZE_WIND_BURST, volume: 0.7, pitch: 1.3}
+      tuft: {sound: ENTITY_PLAYER_ATTACK_SWEEP, volume: 0.6, pitch: 1.3}
+      determination: {sound: BLOCK_RESPAWN_ANCHOR_CHARGE, volume: 0.6, pitch: 0.6}
+      tide: {sound: ENTITY_PLAYER_SPLASH_HIGH_SPEED, volume: 0.5, pitch: 0.9}
+      manipulation: {sound: ENTITY_ENDERMAN_TELEPORT, volume: 0.6, pitch: 0.6}
+shards:
+  starting-charges: 0     # fragments a new player starts with (they also get 3 Soul Fragment items)
+  # Soul Fragments are never spent and give no other bonus. Each one held shortens every ability cooldown
+  # (active, secondary and Unbroken Will). Percent cut by number of fragments held. Capped at 90.
+  # (The key stays "shards" so existing configs keep working.)
+  cooldown-reduction-percent: {0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20}
+  count-assisted-deaths: true  # knock-offs etc. credited to a player count as PvP deaths
+  drop-on-keep-inventory: false  # with keepInventory on, deaths drop no fragment; any stray fragment goes back to its owner
+  owner-only-use: false         # true: only the fragment's original owner can use it
+reforger:
+  animation:
+    souls: 9             # Souls that spin around the player (3-9); the winner is always one of them
+  recipe:
+    enabled: true
+    # 3x3 pattern (spaces are empty) and what each letter means. Shown in /soulsrecipe.
+    shape: ["AEA", "DBD", "ANA"]
+    ingredients: {A: AMETHYST_SHARD, E: ENDER_EYE, D: DIAMOND, B: BOOK, N: NETHER_STAR}
+shattered:
+  enabled: true         # shattered stages (set by administrators; fragments repair them)
+  max-stage: 5
+  # Each right-clicked Soul Fragment restores exactly one stage.
+passives:
+  require: inventory    # inventory = Soul anywhere on you; held = main or off hand only
+awakening:
+  duration-seconds: 14   # total length; orbit time adjusts to fit
+  float-height: 3
+  invulnerable: true    # no damage while the animation plays
+friends:
+  mutual: false         # true: a friendship protects both players, not only the one who added it
+recipes:
+  enabled: true
+  use-default-when-empty: true
+souls:
+  frost:
+    cooldown: 75
+    nova-radius: 6
+    nova-duration: 3             # real freeze time in seconds
+    biome-damage-reduction: 0.02 # Frozen Guard: 2% less damage taken in snowy or icy biomes
+    biome-attack-speed: 0.01     # Frozen Guard: +1% attack speed in snowy or icy biomes
+    ground-freeze: true          # Frost Nova frosts the ground around you (client-side ice, melts afterwards)
+    ground-radius: 6
+    ground-seconds: 4
+  tuft:
+    cooldown: 30
+    dash-power: 2.2
+    dash-damage: 0
+    slow-falling-seconds: 2
+    double-jump-power: 1.1       # about a Wind Charge jump (7 blocks)
+    lunge-level: 4               # Dash grants this Lunge level ...
+    lunge-seconds: 30            # ... for this long, on every spear you carry
+  determination:
+    cooldown: 75
+    strike-bonus: 0.10
+    unbroken-duration: 5
+    unbroken-cooldown: 60
+    last-stand-reduction: 0.05
+  speed:
+    cooldown: 80
+    slow-radius: 8               # Velocity Burst
+    slow-seconds: 5
+    slow-amplifier: 1            # 0 = Slowness I, 1 = Slowness II
+  life:
+    cooldown: 60                 # unused by Nature's Embrace itself, see embrace.cooldown-* below
+    bonus-health: 4              # Nature's Blessing: +4 health points = +2 hearts
+    living-essence-threshold: 12
+    living-essence-seconds: 16
+    natural-recovery-bonus: 0.05
+    embrace:                     # Nature's Embrace
+      radius: 8
+      duration: 8                # Regeneration I for this many seconds
+      interrupted-seconds: 3     # if the Life user is hit, everyone's regeneration is cut to this
+      cooldown-success: 60       # starts when the 8 seconds run out
+      cooldown-interrupted: 80   # starts at the first hit
+    friend:                      # Nature's Restoration (crouch + right-click a friend)
+      cooldown: 60
+      health: 14                 # 7 hearts
+      range: 16
+  tide:
+    cooldown: 85
+    range: 15                    # Tidal Chains
+    chains:
+      pull-seconds-at-10: 2      # pull time at 10 blocks; scales with distance (closer targets arrive sooner)
+      pull-exponent: 1.25        # >1 means closer targets are also pulled faster
+      stop-distance: 1           # pulling stops within this many blocks of the caster
+      fatigue-seconds: 3
+      fatigue-amplifier: 2       # 2 = Mining Fatigue III
+      travel-blocks-per-tick: 4  # how fast the chain shoots out
+    water-radius: 20
+    attack-speed-bonus: 0.10
+  flame:
+    cooldown: 120
+    ember-chance: 0.10           # Ember Touch: chance per hit
+    ember-seconds: 10
+    fire-resistance: false       # true gives Flame permanent Fire Resistance again (not part of the Flame lore)
+    heat-radius: 6
+    fireball:
+      damage-min: 16             # 8 hearts at the edge of the blast
+      damage-max: 18             # 9 hearts on a direct hit / at the centre
+      damage-radius: 3.5
+      speed: 1.4
+      crater-radius: 2
+      destroy-blocks: true       # each block is offered to protection plugins first
+  ward:
+    cooldown: 100                # Dark Territory: 100 seconds
+    projectile-reduction: 0.05
+    explosion-reduction: 0.05
+    knockback-reduction: 0.05
+    steadfast: true              # false removes the knockback resistance
+    dark-territory:
+      radius: 22                 # clamped to 20-25
+      min-seconds: 5             # Darkness length at the edge of the radius
+      max-seconds: 8             # Darkness length right next to you
+      buff-seconds: 90           # Strength I and Resistance II for 1m 30s
+      require-line-of-sight: false
+    focus:                       # Echo Location: crouch + right-click while holding the Ward Soul
+      radius: 16
+      duration: 16               # seconds the sensor stays active
+      interval-seconds: 1.5      # heartbeat, scan and vibration pulse
+      cooldown: 60
+  manipulation:
+    cooldown: 60                 # Shapeshift (also the main active shown on the Soul)
+    shapeshift:
+      cooldown: 60
+      damage-reduction: 0.45     # all damage dealt while shapeshifted is cut by 45 %
+    marionette: {cooldown: 60, duration: 4, range: 20}
+    false-identity: {cooldown: 90, duration: 15}
+    mind-exchange: {cooldown: 120, range: 20}
+    false-reality:
+      chance: 0.20               # per successful hit on an enemy player
+      duration: 8
+      delay-seconds: 20          # internal delay after one ends, per victim
+      radius: 48                 # players this close to the victim are disguised for them
+      steve-texture: ""          # optional base64 textures value to use instead of steve-url
+      steve-url: "http://textures.minecraft.net/texture/31f477eb1a7beee631c2ca64d06f8f68fa93a3386d04452ab27f43acdf1b60cb"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Soul Sovereign (/soverign). Everything here is optional; missing keys use these defaults.
+# ---------------------------------------------------------------------------------------------------------------
+sovereign:
+  scale: 1.9               # size of the flat Sovereign sprite (about one player tall)
+  height: 0.95             # how high above the player's feet the star floats
+  hide-own-model: true     # the Sovereign's own character is invisible too, so third person shows only the star
+  outline-glow: true       # coloured glow outline around the star
+  view-range: 2.0
+  particle-density: 1.0    # 0.0 - 2.0
+  max-fragments: 10        # obfuscated text fragments alive at once, per Sovereign
+  shake-normal: 0.02       # blocks of shaking
+  shake-anger: 0.085
+  circle-scale: 3.4        # size of the dark-red energy circle in Anger
+  cancel-word: cancel      # typed instead of a whisper to cancel it
+  announcement:
+    radius: 10             # only players this close to the Sovereign receive it
+    max-length: 160
+    max-line: 16           # characters per line (titles are drawn 4x larger than normal text); longer messages continue in several parts
+    ticks-per-char: 2      # typing speed (2 = 10 characters per second)
+    pause-comma-ticks: 4
+    pause-sentence-ticks: 8
+    hold-ticks: 40         # how long a finished line stays (and shakes) before the next part or the fade
+    stay-ticks: 30
+    fade-ticks: 20
+    volume: 0.7
+    shake-normal: 1        # pixels
+    shake-anger: 2
+  effects:
+    default-seconds: 60
+    default-amplifier: 0   # 0 = level I
+    overrides:             # per effect: <effect key>: {seconds: .., amplifier: ..}
+      regeneration: {seconds: 30, amplifier: 1}
+      absorption: {seconds: 120, amplifier: 1}
+      darkness: {seconds: 10, amplifier: 0}
+      levitation: {seconds: 5, amplifier: 0}
+      wither: {seconds: 10, amplifier: 0}
+      poison: {seconds: 15, amplifier: 0}
+      instant_damage: {seconds: 1, amplifier: 0}
+
+config-version: 4
