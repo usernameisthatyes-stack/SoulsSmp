@@ -1,0 +1,24 @@
+name: SoulsSMP
+version: '${version}'
+main: dev.soulssmp.SoulsPlugin
+api-version: '1.21.11'
+description: Nine soulbound souls with their own passives and abilities.
+commands:
+  souls:
+    description: Browse the nine souls.
+  soulstart:
+    description: (OP) Start the soul selection.
+  soulpreview:
+    description: (OP) Preview the action bar for 20 seconds.
+  soul:
+    description: Withdraw Soul Fragments from your Energy.
+    usage: /soul withdraw <amount>
+  souladmin:
+    description: (Admin) Open the Souls admin menu.
+  soulshrine:
+    description: (Admin) Get a Soul Shrine or book, or cancel a ritual.
+    usage: /soulshrine give | book | cancel
+permissions:
+  soulssmp.admin:
+    description: Use the Souls SMP admin menus and recipe editor.
+    default: op

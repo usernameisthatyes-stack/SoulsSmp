@@ -1,0 +1,12 @@
+# Optional: have the plugin send the resource pack to players.
+# url must be a direct download link to SoulsSMP-resourcepack.zip.
+# sha1 is in SoulsSMP-resourcepack.sha1.txt.
+resource-pack:
+  url: ''
+  sha1: ''
+  required: false
+energy:
+  # Energy a player has before anything changes it (1-10).
+  starting: 10
+  # Which 4/10 state applies: DIMMED (5% faster) or CRACKED (5% slower).
+  four-state: DIMMED
