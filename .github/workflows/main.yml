@@ -1,35 +1,48 @@
 
-name: Build SoulsSMP
+name: Build Souls SMP Plugin
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Compile Souls SMP
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: "SOulsmp source updated (1)"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 21
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14'
 
-      - name: Build SoulsSMP
-        run: gradle -p ./SoulsSMP_source_sovereign clean build --no-daemon
+      - name: Build plugin
+        run: gradle clean build --no-daemon
 
-      - name: Upload plugin JAR
+      - name: Upload Souls SMP JAR
         uses: actions/upload-artifact@v4
         with:
           name: SoulsSMP-Plugin
-          path: SoulsSMP_source_sovereign/build/libs/*.jar
+          path: "SOulsmp source updated (1)/build/libs/*.jar"
           if-no-files-found: error
+          retention-days: 30
