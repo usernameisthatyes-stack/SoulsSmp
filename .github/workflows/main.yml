@@ -3,11 +3,9 @@ name: Build Souls SMP Plugin
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,12 +13,8 @@ permissions:
 
 jobs:
   build:
-    name: Compile Souls SMP
+    name: Build Plugin
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: "SOulsmp source updated (1)"
 
     steps:
       - name: Checkout repository
@@ -31,18 +25,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Locate Gradle project
+        id: locate
+        shell: bash
+        run: |
+          FILE=$(find . -name build.gradle.kts -o -name build.gradle | head -n 1)
 
-      - name: Build plugin
-        run: gradle clean build --no-daemon
+          if [ -z "$FILE" ]; then
+            echo "ERROR: No Gradle build file found!"
+            find . -maxdepth 4 -type f | head -n 100
+            exit 1
+          fi
 
-      - name: Upload Souls SMP JAR
+          DIR=$(dirname "$FILE")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "Found project: $DIR"
+
+      - name: Build Souls SMP
+        working-directory: .
+        run: |
+          cd "${{ steps.locate.outputs.dir }}"
+          gradle clean build --no-daemon
+
+      - name: Upload Plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: SoulsSMP-Plugin
-          path: "SOulsmp source updated (1)/build/libs/*.jar"
+          path: "**/build/libs/*.jar"
           if-no-files-found: error
           retention-days: 30
