@@ -1,7 +1,0 @@
-# Optional: have the plugin send the resource pack to players.
-# url must be a direct download link to SoulsSMP-resourcepack.zip.
-# sha1 is in SoulsSMP-resourcepack.sha1.txt.
-resource-pack:
-  url: ''
-  sha1: ''
-  required: false
